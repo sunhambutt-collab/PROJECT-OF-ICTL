@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniConnect - Departments</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>UniConnect</h1>
+    <p>University Departments</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="departments.html" class="active">Departments</a>
+    <a href="courses.html">Courses</a>
+    <a href="timetable.html">Timetable</a>
+    <a href="notices.html">Notices</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section>
+    <h2>Our Departments</h2>
+
+    <label for="search">Search Departments</label>
+    <input id="search" type="text"
+    placeholder="Type to search..."
+    oninput="searchCards()">
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Computer Science</h3>
+            <p>Programming, software and computing.</p>
+        </div>
+
+        <div class="card">
+            <h3>Information Technology</h3>
+            <p>Technology, databases and web development.</p>
+        </div>
+
+        <div class="card">
+            <h3>Software Engineering</h3>
+            <p>Software design and development.</p>
+        </div>
+
+        <div class="card">
+            <h3>Business Administration</h3>
+            <p>Management, finance and marketing.</p>
+        </div>
+
+    </div>
+
+    <p id="empty" hidden>No results found.</p>
+</section>
+
+<script>
+function searchCards() {
+    let text = document.getElementById("search").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+    let count = 0;
+
+    cards.forEach(function(card) {
+        let match = card.innerText.toLowerCase().includes(text);
+        card.style.display = match ? "block" : "none";
+
+        if (match) count++;
+    });
+
+    document.getElementById("empty").hidden = count > 0;
+}
+</script>
+
+<footer>
+    UniConnect | ICTL Semester Project
+</footer>
+
+</body>
+</html>
