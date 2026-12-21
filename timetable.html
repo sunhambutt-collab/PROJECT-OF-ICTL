@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniConnect - Timetable</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>UniConnect</h1>
+    <p>Weekly Class Timetable</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="departments.html">Departments</a>
+    <a href="courses.html">Courses</a>
+    <a href="timetable.html" class="active">Timetable</a>
+    <a href="notices.html">Notices</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section>
+    <h2>Weekly Timetable</h2>
+
+    <label for="day">Select Day</label>
+
+    <select id="day" onchange="filterDay()">
+        <option value="All">All Days</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+    </select>
+
+    <table>
+        <tr>
+            <th>Day</th>
+            <th>Subject</th>
+            <th>Time</th>
+            <th>Room</th>
+        </tr>
+
+        <tr class="classrow">
+            <td>Monday</td>
+            <td>ICT</td>
+            <td>09:00 AM</td>
+            <td>101</td>
+        </tr>
+
+        <tr class="classrow">
+            <td>Tuesday</td>
+            <td>Programming</td>
+            <td>10:00 AM</td>
+            <td>102</td>
+        </tr>
+
+        <tr class="classrow">
+            <td>Wednesday</td>
+            <td>Mathematics</td>
+            <td>11:00 AM</td>
+            <td>103</td>
+        </tr>
+
+        <tr class="classrow">
+            <td>Thursday</td>
+            <td>Web Development</td>
+            <td>09:00 AM</td>
+            <td>Lab 1</td>
+        </tr>
+
+        <tr class="classrow">
+            <td>Friday</td>
+            <td>English</td>
+            <td>10:00 AM</td>
+            <td>105</td>
+        </tr>
+    </table>
+
+</section>
+
+<script>
+function filterDay() {
+    let day = document.getElementById("day").value;
+    let rows = document.querySelectorAll(".classrow");
+
+    rows.forEach(function(row) {
+        let rowDay = row.cells[0].innerText;
+
+        row.style.display =
+        (day === "All" || day === rowDay)
+        ? "table-row" : "none";
+    });
+}
+</script>
+
+<footer>
+    UniConnect | ICTL Semester Project
+</footer>
+
+</body>
+</html>
